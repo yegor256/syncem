@@ -135,6 +135,14 @@ class SyncEmTest < Minitest::Test
     assert_equal(43, synced.foo(1))
   end
 
+  def test_works_with_zero_arguments
+    obj = Object.new
+    def obj.value
+      42
+    end
+    assert_equal(42, SyncEm.new(obj).value)
+  end
+
   def test_works_with_block
     Dir.mktmpdir do |dir|
       path = File.join(dir, 'f.txt')
